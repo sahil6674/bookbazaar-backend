@@ -1,0 +1,44 @@
+async function getBookById(req, res){
+    try{
+        // Add this debug line temporarily
+        console.log("params:", req.params);
+        const book = await Book.findById(req.paras.id)
+            .populate("seller", "name location phone");
+
+        if(!book){
+            return res.status(404).json({
+                success: false,
+                message: "Book not found",
+            });
+        }
+
+        res.status(200).json({ success: true, book });
+
+    } catch (error) {
+        console.error("Get book error:", error);
+        res.status(500).json({ success: false, message: "Server error" });
+    }
+}
+
+async function getBookById(req, res) {
+  try {
+    // Add this debug line temporarily
+    console.log("params:", req.params);
+
+    const book = await Book.findById(req.params.id)
+      .populate("seller", "name location phone");
+
+    if (!book) {
+      return res.status(404).json({
+        success: false,
+        message: "Book not found",
+      });
+    }
+
+    res.status(200).json({ success: true, book });
+
+  } catch (error) {
+    console.error("Get book error:", error.message);
+    res.status(500).json({ success: false, message: "Server error" });
+  }
+}
